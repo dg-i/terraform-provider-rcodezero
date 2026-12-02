@@ -45,6 +45,9 @@ jobs:
         with:
           args: release --clean
         env:
+          # Release exactly the pushed tag. Without this GoReleaser picks the
+          # highest tag on HEAD by version sort, and git sorts v0.1.0-rc.1 above v0.1.0.
+          GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
           GPG_PASSPHRASE: ${{ secrets.PASSPHRASE }}
